@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { Carta } from '../../models/carta';
 
 @Component({
@@ -6,7 +6,8 @@ import { Carta } from '../../models/carta';
   standalone: true,
   imports: [],
   templateUrl: './carta.component.html',
-  styleUrl: './carta.component.css'
+  styleUrl: './carta.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class CartaComponent {
   @Input({

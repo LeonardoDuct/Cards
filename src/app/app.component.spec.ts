@@ -24,14 +24,30 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'angular17-app' title`, () => {
-    expect(app.title).toEqual('angular17-app');
-  });
-
-  it('should render title', () => {
+  it('should list every suit, number and letter', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular17-app');
+    expect(compiled.querySelectorAll('app-carta-option .card').length).toBe(17);
+    expect(compiled.querySelector('app-carta')).toBeNull();
+  });
+
+  it('should show the chosen card and update it on a new choice', () => {
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const pick = (text: string) => {
+      const option = Array.from(
+        compiled.querySelectorAll<HTMLElement>('app-carta-option .card'),
+      ).find((el) => el.textContent?.trim() === text);
+      option!.click();
+      fixture.detectChanges();
+    };
+    const shown = () => compiled.querySelector('app-carta')?.textContent?.trim();
+
+    pick(app.Naipes[0] as string);
+    pick('A');
+    expect(shown()).toBe('A' + app.Naipes[0]);
+    pick('K');
+    expect(shown()).toBe('K' + app.Naipes[0]);
   });
 
 });

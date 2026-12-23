@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CartaOptionComponent } from './components/carta-option/carta-option.component';
 import { CartaComponent } from './components/carta/carta.component';
@@ -17,6 +17,7 @@ import { CommonModule } from '@angular/common';
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AppComponent {
   public Carta: Carta = new Carta()

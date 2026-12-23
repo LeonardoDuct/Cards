@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/javascript-node:1-20-bullseye
+FROM mcr.microsoft.com/devcontainers/javascript-node:22-bookworm
 
 # Install MongoDB command line tools - though mongo-database-tools not available on arm64
 ARG MONGO_TOOLS_VERSION=6.0
@@ -24,7 +24,7 @@ RUN echo "source <(npm completion)" >> /etc/bash.bashrc
 RUN echo "source <(node --completion-bash)" >> /etc/bash.bashrc
 
 # Installs global node modules:
-RUN su node -c "npm install -g @angular/cli@17"
+RUN su node -c "npm install -g @angular/cli@22"
 
 # Loads Angular's bash-completion script:
 RUN echo "source <(ng completion script)" >> /etc/bash.bashrc

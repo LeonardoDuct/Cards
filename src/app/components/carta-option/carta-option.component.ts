@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,7 +8,8 @@ import { CommonModule } from '@angular/common';
     CommonModule
   ],
   templateUrl: './carta-option.component.html',
-  styleUrl: './carta-option.component.css'
+  styleUrl: './carta-option.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class CartaOptionComponent {
   @Input({
